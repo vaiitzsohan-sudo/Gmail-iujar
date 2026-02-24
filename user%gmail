@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root { --primary: #0088cc; --bg: #f5f7fa; }
+        body { font-family: sans-serif; background: var(--bg); margin: 0; padding: 0; }
+        .header { background: var(--primary); color: white; padding: 25px 20px; border-bottom-right-radius: 30px; border-bottom-left-radius: 30px; text-align: center; }
+        .balance-card { background: white; margin: -30px 20px 20px; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: flex; justify-content: space-around; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px; }
+        .task-btn { background: white; padding: 20px; border-radius: 12px; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .task-btn i { font-size: 24px; display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>আমার ওয়ালেট</h2>
+    </div>
+
+    <div class="balance-card">
+        <div><small>মোট আয়</small><br><b><span id="bal">০.০০</span> ৳</b></div>
+        <div><small>রেফার</small><br><b><span id="ref-count">০</span> জন</b></div>
+    </div>
+
+    <div class="btn-grid">
+        <div class="task-btn" onclick="showSection('work')">📧 জিমেইল কাজ</div>
+        <div class="task-btn" onclick="showSection('withdraw')">💰 টাকা উত্তোলন</div>
+        <div class="task-btn" onclick="showSection('refer')">👥 রেফারেল</div>
+        <div class="task-btn" id="support-link">🎧 সাপোর্ট</div>
+    </div>
+
+    <div id="work-section" style="padding:20px;">
+        <input type="text" id="gm" placeholder="Gmail Username">
+        <input type="text" id="pw" placeholder="Password">
+        <button onclick="submitTask()" style="width:100%; padding:15px; background:var(--primary); color:white; border:none; border-radius:8px;">সাবমিট করুন</button>
+    </div>
+
+    <script>
+        // Firebase Logic & Telegram WebApp SDK
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        // apiKey: "AIzaSyDOWVSt1g6kPVPXIVyeL835eTHeUtsj9aw",
+  authDomain: "usdtxtr.firebaseapp.com",
+  projectId: "usdtxtr",
+  storageBucket: "usdtxtr.firebasestorage.app",
+  messagingSenderId: "139940090996",
+  appId: "1:139940090996:web:954644f3c4f2d9528fed21",
+  measurementId: "G-6V23YBNH5P"
+};    </script>8
+</body>
+</html>
